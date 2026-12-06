@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071326">
+<title>Engineer AI — Smart Engineering Assistant v2.1</title>
+<style>
+:root{--bg:#071326;--panel:#101f38;--panel2:#142744;--line:#244568;--blue:#168cff;--cyan:#27d5ed;--txt:#edf5ff;--muted:#9eb2ca;--green:#35d49a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#12345c 0,transparent 30%),var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1100px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;gap:11px;align-items:center}.logo{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#0877e9,#25d7e8);display:grid;place-items:center;font-size:24px;box-shadow:0 8px 30px #0877e955}.brand b{font-size:20px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11px}.lang, .ghost{background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:11px;padding:9px 12px}.hero{background:linear-gradient(120deg,#102c50,#0c1b32 65%);border:1px solid #245181;border-radius:22px;padding:24px;position:relative;overflow:hidden}.hero:after{content:'⚙';position:absolute;right:25px;top:-25px;font-size:170px;color:#1c8ce51a}.eyebrow{color:#62d8f2;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}.hero h1{font-size:clamp(26px,5vw,42px);line-height:1.12;margin:9px 0}.hero p{color:#bfd0e5;max-width:560px;margin:0 0 18px}.search{display:flex;gap:8px;max-width:580px}.search input,.field{min-width:0;flex:1;background:#07172c;border:1px solid #315779;border-radius:12px;padding:12px 14px;color:white;outline:none}.primary{background:linear-gradient(110deg,#0879ed,#13b8db);border:0;color:white;border-radius:12px;padding:11px 16px;font-weight:700}.section{margin:25px 0}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.section h2{font-size:19px;margin:0}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile,.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:16px}.tile{cursor:pointer;transition:.18s}.tile:hover,.card:hover{border-color:#258ce4;transform:translateY(-2px)}.tile .ico{font-size:27px}.tile b{display:block;margin-top:7px}.tile small{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.part{display:flex;align-items:center;gap:12px}.particon{width:52px;height:52px;border-radius:13px;background:#0a3b68;display:grid;place-items:center;font-size:26px}.part p{margin:2px 0;color:var(--muted);font-size:12px}.tag{display:inline-block;color:#8ee8fa;background:#0d3854;border:1px solid #1e5876;border-radius:30px;padding:3px 9px;font-size:11px;margin-top:9px}.view{display:none}.view.active{display:block}.back{margin:0 0 14px}.list{display:grid;gap:10px}.rowitem{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:13px}.rowitem b{display:block}.rowitem small{color:var(--muted)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:30px;padding:7px 12px}.tabs button.sel{background:#075da8;border-color:#168cff}.chat{height:300px;overflow:auto;background:#08182c;border:1px solid var(--line);border-radius:15px;padding:13px;margin:12px 0}.bubble{max-width:88%;padding:10px 12px;border-radius:13px;margin:8px 0;background:#172b48}.bubble.me{margin-left:auto;background:#075ba9}.send{display:flex;gap:8px}.field{width:100%;flex:auto}.result{background:#0a2d43;border:1px solid #1a6479;padding:13px;border-radius:12px;margin-top:12px;color:#c8f5ff}.nav{position:sticky;bottom:10px;display:flex;justify-content:space-around;gap:4px;margin:25px auto 0;padding:8px;background:#091a30ed;border:1px solid var(--line);border-radius:17px;backdrop-filter:blur(10px)}.nav button{flex:1;border:0;background:transparent;color:var(--muted);padding:8px 3px;border-radius:10px;font-size:11px}.nav button.active{color:#fff;background:#104578}.nav span{display:block;font-size:18px}.detailbtn,.savebtn{border:1px solid var(--line);background:#0b3154;color:#dff5ff;border-radius:9px;padding:7px 10px;margin-top:9px}.modal{position:fixed;inset:0;background:#020914d9;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal.open{display:flex}.modalbox{width:min(560px,100%);max-height:85vh;overflow:auto;background:#10213a;border:1px solid #2a5c86;border-radius:18px;padding:20px;box-shadow:0 20px 70px #0009}.modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px}.close{background:#203957;border:0;color:white;border-radius:9px;padding:8px 12px}.foot{text-align:center;color:#7189a5;font-size:11px;margin:14px 0 5px}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}select.field{width:100%}@media(max-width:700px){.app{padding:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}.hero{padding:19px}.hero:after{font-size:110px;right:5px;top:4px;opacity:.6}.top{margin-bottom:14px}.nav{bottom:5px}.nav button{font-size:10px}}@media(min-width:900px){.mainlayout{display:grid;grid-template-columns:1fr 290px;gap:18px}.side{align-self:start}}
+.clickable{cursor:pointer;transition:transform .15s,border-color .15s}.clickable:hover{transform:translateY(-2px);border-color:var(--cyan)}.clickable:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0b1020">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Engineer AI">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+<script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}</script>
+</head>
+<body><div class="app">
+<header class="top"><div class="brand"><div class="logo">⚙</div><div><b>Engineer AI</b><small>Smart Engineering Assistant</small></div></div><select class="lang" id="language" aria-label="Til"><option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option></select></header>
+<main>
+<section id="home" class="view active">
+<div class="hero"><div class="eyebrow">SMART ENGINEERING PLATFORM</div><h1 id="welcome">Muhandislik bilimlari endi yanada yaqinroq.</h1><p id="subwelcome">Kompyuter qurilmalarini o‘rganing, texnik xususiyatlarini taqqoslang va aqlli yordam oling.</p><div class="search"><input id="globalSearch" placeholder="Qurilma yoki modelni qidiring..."><button class="primary" onclick="searchParts()">Qidirish</button></div></div>
+<div class="section"><div class="sectionhead"><h2 id="toolsTitle">Aqlli vositalar</h2><span class="muted">7 ta asosiy vosita</span></div><div class="grid">
+<div class="tile" onclick="show('assistant')"><div class="ico">🤖</div><b>AI yordamchi</b><small>Savollarga javob</small></div><div class="tile" onclick="show('catalog')"><div class="ico">🧩</div><b>Katalog</b><small>Kompyuter qismlari</small></div><div class="tile" onclick="show('compare')"><div class="ico">⚖️</div><b>Taqqoslash</b><small>Ikki qurilmani solishtirish</small></div><div class="tile" onclick="show('compat')"><div class="ico">🛡️</div><b>Moslik tekshiruvi</b><small>Komponentlar mosligi</small></div><div class="tile" onclick="show('academy')"><div class="ico">🎓</div><b>Akademiya</b><small>Darslar va bilim</small></div><div class="tile" onclick="show('about')"><div class="ico">ℹ️</div><b>Loyiha haqida</b><small>Maqsad va imkoniyatlar</small></div><div class="tile" onclick="show('builder')"><div class="ico">🖥️</div><b>PC konfigurator</b><small>Kompyuter rejasini tuzish</small></div>
+</div></div>
+<div class="section"><div class="sectionhead"><h2>Ommabop qurilmalar</h2><button class="ghost" onclick="show('catalog')">Barchasi →</button></div><div class="cards" id="popular"></div></div>
+</section>
+<section id="catalog" class="view"><button class="ghost back" onclick="show('home')">← Bosh sahifa</button><h2>Texnik katalog</h2><p class="muted">Qurilmalarni qidiring va turiga qarab saralang.</p><input class="field" id="catalogSearch" placeholder="Masalan: Ryzen, RTX, DDR5" oninput="renderCatalog()"><div class="tabs" id="filters"><button class="sel" data-cat="all">Barchasi</button><button data-cat="CPU">CPU</button><button data-cat="GPU">GPU</button><button data-cat="RAM">RAM</button><button data-cat="SSD">SSD</button><button data-cat="MB">Ona plata</button><button data-cat="PSU">PSU</button><button data-cat="COOLER">Sovutgich</button><button data-cat="CASE">Korpus</button><button data-cat="MONITOR">Monitor</button></div><div class="sectionhead" style="margin-top:18px"><h3>Saqlangan qurilmalar</h3><span class="muted">Telefoningizda saqlanadi</span></div><div class="list" id="savedList"></div><div class="sectionhead"><h3>Qurilmalar</h3><span class="muted" id="catalogCount">0 ta natija</span></div><p class="muted">Katalogdagi ayrim yozuvlar namunaviy. Aniq model raqami bo‘yicha ishlab chiqaruvchi ma’lumotini tekshiring.</p><div class="list" id="catalogList"></div></section>
+<section id="assistant" class="view"><button class="ghost back" onclick="show('home')">← Bosh sahifa</button><h2>🤖 AI muhandislik yordamchisi</h2><p class="muted">Aqlli yordamchi. Server ulangach haqiqiy AI bilan suhbatlashadi; hozir demo rejimi ishlaydi.</p><div class="tabs"><button onclick="clearChat()">Suhbatni tozalash</button><button onclick="quick('Ona plata nima vazifa bajaradi?')">Ona plata</button><button onclick="quick('PSU nima va qanday tanlanadi?')">Quvvat bloki</button></div><div class="chat" id="chat"><div class="bubble">Salom! Men Engineer AI yordamchisiman. Kompyuter qurilmalari haqida savol bering.</div></div><div class="send"><input class="field" id="question" placeholder="Savolingizni yozing..."><button class="primary" onclick="ask()">Yuborish</button></div><div class="tabs"><button onclick="quick('CPU nima vazifa bajaradi?')">CPU nima?</button><button onclick="quick('RAM va SSD farqi nima?')">RAM va SSD</button><button onclick="quick('GPU nima uchun kerak?')">GPU nima?</button></div></section>
+<section id="compare" class="view"><button class="ghost back" onclick="show('home')">← Bosh sahifa</button><h2>⚖️ Qurilmalarni taqqoslash</h2><p class="muted">Namunaviy taqqoslash — haqiqiy test natijasi emas.</p><div class="grid"><div class="card"><label>Birinchi protsessor</label><select class="field" id="cpu1"><option>Intel Core i5-12400</option><option>AMD Ryzen 5 5600</option><option>Intel Core i7-12700K</option><option>AMD Ryzen 7 5700X</option></select></div><div class="card"><label>Ikkinchi protsessor</label><select class="field" id="cpu2"><option>AMD Ryzen 5 5600</option><option>Intel Core i5-12400</option><option>AMD Ryzen 7 5700X</option><option>Intel Core i7-12700K</option></select></div></div><button class="primary" style="margin-top:12px" onclick="compare()">Taqqoslash</button><div id="compareResult"></div></section>
+<section id="compat" class="view"><button class="ghost back" onclick="show('home')">← Bosh sahifa</button><h2>🛡️ Moslik tekshiruvi</h2><p class="muted">Komponentlarni tanlang. Bu dastlabki o‘quv namunasi, yakuniy moslik xulosasi emas.</p><label>Protsessor</label><select class="field" id="processor"><option value="am4">AMD Ryzen 5 5600 (AM4)</option><option value="lga1700">Intel Core i5-12400 (LGA1700)</option></select><label>Ona plata soketi</label><select class="field" id="socket"><option value="am4">AM4</option><option value="lga1700">LGA1700</option><option value="am5">AM5</option></select>
+<label>Ona plata qo‘llaydigan RAM turi</label><select class="field" id="boardRam"><option value="ddr4">DDR4</option><option value="ddr5">DDR5</option></select>
+<label>Tanlangan RAM turi</label><select class="field" id="chosenRam"><option value="ddr4">DDR4</option><option value="ddr5">DDR5</option></select>
+<label>Videokarta</label><select class="field" id="gpuChoice"><option value="none">Alohida videokarta yo‘q</option><option value="4060">RTX 4060 sinfi — taxminiy 550 W PSU</option><option value="4070">RTX 4070 sinfi — taxminiy 650 W PSU</option><option value="7800xt">RX 7800 XT sinfi — taxminiy 700 W PSU</option></select>
+<label>Quvvat bloki (PSU)</label><select class="field" id="psuChoice"><option value="450">450 W</option><option value="550">550 W</option><option value="650" selected>650 W</option><option value="750">750 W</option><option value="850">850 W</option></select>
+<label>Korpusdagi GPU uchun maksimal uzunlik</label><select class="field" id="caseClearance"><option value="270">270 mm</option><option value="300">300 mm</option><option value="330" selected>330 mm</option><option value="360">360 mm</option></select>
+<label>Videokarta uzunligi</label><select class="field" id="gpuLength"><option value="242">242 mm (ixcham)</option><option value="300">300 mm</option><option value="336">336 mm (uzun)</option><option value="0">Videokarta tanlanmagan</option></select>
+<button class="primary" style="margin-top:14px" onclick="checkCompat()">Moslikni tekshirish</button><div id="compatResult"></div></section>
+<section id="academy" class="view"><button class="ghost back" onclick="show('home')">← Bosh sahifa</button><h2>🎓 Muhandislik akademiyasi</h2><p class="muted">Boshlang‘ich bilimlar uchun qisqa darslar.</p><div class="list">
+<div class="rowitem"><div><b>1. Kompyuter arxitekturasi</b><small>CPU, RAM, saqlash qurilmalari</small><p class="muted">Kompyuter ma’lumotni qabul qiladi, qayta ishlaydi, vaqtincha xotirada ushlab turadi va kerak bo‘lsa saqlash qurilmasiga yozadi.</p></div><span>📘</span></div>
+<div class="rowitem"><div><b>2. Protsessor qanday ishlaydi?</b><small>Yadro, oqim va chastota</small><p class="muted">Yadro buyruqlarni bajaruvchi hisoblash qismi. Oqimlar bir vaqtda bajariladigan ishlarni rejalashga yordam beradi. Chastota tezlikning faqat bitta ko‘rsatkichidir.</p></div><span>📘</span></div>
+<div class="rowitem"><div><b>3. Komponentlar mosligi</b><small>Socket, RAM va quvvat talablari</small><p class="muted">CPU socketi, BIOS, RAM avlodi, korpus o‘lchami, GPU uzunligi va PSU ulagichlari birgalikda tekshiriladi.</p></div><span>📘</span></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>🧠 Bilimingizni tekshiring</h3><p>Kompyuter o‘chirilganda qaysi xotiradagi ma’lumot yo‘qoladi?</p><div class="tabs"><button onclick="quizAnswer('a')">A) SSD</button><button onclick="quizAnswer('b')">B) RAM</button><button onclick="quizAnswer('c')">C) HDD</button></div><div id="quizResult" class="muted">Javobni tanlang.</div></div></section>
+<section id="about" class="view"><button class="ghost back" onclick="show('home')">← Bosh sahifa</button><h2>Engineer AI haqida</h2><div class="card"><h3>Missiyamiz</h3><p>Kompyuter texnikasi haqidagi bilimlarni tushunarli, ishonchli va qulay shaklda taqdim etish.</p><h3>Platformalar</h3><p>Android · iOS · Web</p><h3>Tillar</h3><p>O‘zbek · Русский · English</p><span class="tag">Dastlabki interaktiv prototip</span>
+<h3 style="margin-top:22px">🔗 AI server sozlamasi</h3>
+<p class="muted">Backend server manzili bo‘lsa, shu yerga kiriting. Masalan: https://example.com . Serverda /api/chat endpoint bo‘lishi kerak.</p>
+<label for="apiUrl">Server URL</label><input class="field" id="apiUrl" placeholder="https://...">
+<div class="tabs"><button class="primary" onclick="saveApiUrl()">Manzilni saqlash</button><button onclick="testApiUrl()">Ulanishni tekshirish</button><button onclick="clearApiUrl()">O‘chirish</button></div>
+<p class="muted" id="apiStatus">Server ulanmagan bo‘lsa, yordamchi demo javob beradi. Maxfiy API kalitini bu maydonga kiritmang.</p>
+<p class="muted">Til tanlovi AI javoblari va ovoz tiliga ta’sir qiladi; interfeys tarjimasi hozircha qisman.</p>
+</div></section>
+<section id="builder" class="view"><button class="ghost back" onclick="show('home')">← Bosh sahifa</button><h2>🖥️ Kompyuter konfiguratori</h2>
+<p class="muted">Kerakli maqsad va qismlarni yozib, kompyuter rejasini saqlang.</p>
+<div class="card">
+<label for="buildPurpose">Kompyuter nima uchun kerak?</label><select class="field" id="buildPurpose"><option>O‘qish va kundalik foydalanish</option><option>Dasturlash</option><option>Dizayn va video montaj</option><option>O‘yin</option><option>Ofis ishlari</option></select>
+<label for="buildBudget">Taxminiy budjet (so‘m)</label><input class="field" id="buildBudget" inputmode="numeric" placeholder="Masalan: 8000000">
+<label for="buildCpu">Protsessor</label><input class="field" id="buildCpu" placeholder="Model yoki hozircha noma’lum">
+<label for="buildGpu">Videokarta</label><input class="field" id="buildGpu" placeholder="Model yoki hozircha noma’lum">
+<label for="buildRam">Tezkor xotira (RAM)</label><input class="field" id="buildRam" placeholder="Masalan: 16 GB DDR4">
+<label for="buildStorage">Saqlash qurilmasi</label><input class="field" id="buildStorage" placeholder="Masalan: 1 TB NVMe SSD">
+<label for="buildBoard">Ona plata</label><input class="field" id="buildBoard" placeholder="Model yoki socket">
+<label for="buildPsu">Quvvat bloki</label><input class="field" id="buildPsu" placeholder="Model va quvvati">
+<label for="buildNotes">Qo‘shimcha izoh</label><input class="field" id="buildNotes" placeholder="Masalan: keyinchalik yangilash rejam bor">
+<div class="tabs"><button class="primary" onclick="reviewBuild()">Konfiguratsiyani tekshirish</button><button onclick="saveBuild()">Rejani saqlash</button><button onclick="exportBuild()">Rejani yuklab olish</button><button onclick="clearBuild()">Tozalash</button></div>
+<div class="result" id="buildReview">Hali tekshiruv o‘tkazilmagan.</div>
+<div class="result" id="buildResult">Reja hali saqlanmagan.</div>
+</div></section>
+</main>
+<nav class="nav"><button class="active" data-view="home" onclick="show('home',this)"><span>⌂</span>Bosh sahifa</button><button data-view="catalog" onclick="show('catalog',this)"><span>▦</span>Katalog</button><button data-view="assistant" onclick="show('assistant',this)"><span>✧</span>AI</button><button data-view="compare" onclick="show('compare',this)"><span>⚖</span>Taqqoslash</button><button data-view="builder" onclick="show('builder',this)"><span>🖥</span>PC reja</button><button data-view="about" onclick="show('about',this)"><span>●</span>Profil</button></nav><div class="foot">Engineer AI · Demo v2.1 · O‘quv prototipi. Texnik ma’lumotlarni rasmiy manbalar bilan tekshiring.</div>
+</div>
+<div class="modal" id="partModal" role="dialog" aria-modal="true"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">Qurilma</h2><button class="close" onclick="closePart()">Yopish ✕</button></div><div id="modalBody"></div></div></div>
+<script>
+const parts=[
+{cat:'CPU',icon:'🧠',name:'Intel Core i5-12400',spec:'6 yadro · 12 oqim · LGA1700',detail:'Intel 12-avlod desktop protsessori. Aniq quvvat va xotira qo‘llab-quvvatlashi konfiguratsiyaga bog‘liq.'},
+{cat:'CPU',icon:'🧠',name:'AMD Ryzen 5 5600',spec:'6 yadro · 12 oqim · AM4',detail:'Zen 3 arxitekturasiga asoslangan desktop protsessor.'},
+{cat:'CPU',icon:'🧠',name:'Intel Core i7-12700K',spec:'12 yadro · 20 oqim · LGA1700',detail:'Gibrid yadro arxitekturasiga ega desktop protsessor. Sovutish va quvvat talablari tizimga bog‘liq.'},
+{cat:'CPU',icon:'🧠',name:'AMD Ryzen 7 5700X',spec:'8 yadro · 16 oqim · AM4',detail:'Zen 3 desktop protsessori. Ona plata BIOS qo‘llovini tekshirish zarur.'},
+{cat:'GPU',icon:'🎮',name:'NVIDIA GeForce RTX 4060',spec:'8 GB GDDR6',detail:'O‘yin, grafik va GPU tezlashtirilgan vazifalar uchun videokarta.'},
+{cat:'GPU',icon:'🎮',name:'AMD Radeon RX 6600',spec:'8 GB GDDR6',detail:'1080p grafik vazifalar va o‘yinlar uchun videokarta.'},
+{cat:'GPU',icon:'🎮',name:'NVIDIA GeForce RTX 3060',spec:'12 GB GDDR6 varianti',detail:'RTX 3060 turli xotira konfiguratsiyalarida uchraydi. Xarid oldidan aniq modelni tekshiring.'},
+{cat:'RAM',icon:'💾',name:'DDR4 16 GB Kit',spec:'2 × 8 GB · 3200 MT/s namunasi',detail:'DDR4 xotira to‘plami. Ona plata va protsessor qo‘llab-quvvatlashi tekshiriladi.'},
+{cat:'RAM',icon:'💾',name:'DDR5 16 GB',spec:'5200 MT/s namunaviy tezlik',detail:'DDR5 avlodidagi tezkor xotira. Ona plata va protsessor qo‘llashi tekshiriladi.'},
+{cat:'SSD',icon:'⚡',name:'NVMe SSD 1 TB',spec:'M.2 · PCIe interfeysi',detail:'Tezkor ma’lumot saqlash qurilmasi. M.2 form-faktorining o‘zi NVMe ekanini kafolatlamaydi.'},
+{cat:'SSD',icon:'⚡',name:'SATA SSD 512 GB',spec:'2.5 dyuym · SATA',detail:'SATA interfeysli SSD. Qurilmada mos SATA porti va quvvat ulanishi kerak.'},
+{cat:'MB',icon:'🧩',name:'B550 Motherboard',spec:'AM4 · DDR4 · PCIe 4.0',detail:'AMD AM4 platformasi uchun ona plata. Protsessor qo‘llovi BIOS versiyasiga bog‘liq.'},
+{cat:'MB',icon:'🧩',name:'B760 Motherboard',spec:'LGA1700 · DDR4 yoki DDR5 varianti',detail:'B760 chipsetli ona platalar turli xotira variantlarida sotiladi. Aniq model spetsifikatsiyasini tekshiring.'},
+{cat:'PSU',icon:'🔌',name:'650W Power Supply',spec:'650 W · 80 PLUS namunasi',detail:'Quvvat bloki tanlashda videokarta talabi, protsessor, ulagichlar va sifatli model muhim.'},
+{cat:'CPU',icon:'🧠',name:'Intel Core i3 desktop (namuna)',spec:'Model avlodiga qarab farq qiladi',detail:'Boshlang‘ich darajadagi desktop protsessorlar oilasi. Aniq model, socket va avlodni tekshirish zarur.'},
+{cat:'RAM',icon:'💾',name:'DDR4 32 GB Kit',spec:'2 × 16 GB · namunaviy to‘plam',detail:'Ko‘p vazifali ishlar uchun xotira to‘plami. Ona plata qo‘llashi va maksimal sig‘im tekshiriladi.'},
+{cat:'SSD',icon:'⚡',name:'NVMe SSD 500 GB',spec:'M.2 · sig‘im namunasi',detail:'Operatsion tizim va dasturlar uchun SSD sig‘imi namunasi. M.2 slot protokoli bilan mosligini tekshiring.'},
+{cat:'PSU',icon:'🔌',name:'750W Power Supply',spec:'750 W · modelga qarab farq qiladi',detail:'Tizim uchun mos quvvatni komponentlar talabi va ishlab chiqaruvchi tavsiyasi asosida tanlang.'},
+{cat:'COOLER',icon:'❄️',name:'Tower CPU Cooler',spec:'Havo bilan sovutish · namuna',detail:'Sovutgich tanlashda CPU socketi, korpus balandligi, RAM bilan joylashuv va protsessorning issiqlik talabi tekshiriladi.'},
+{cat:'COOLER',icon:'❄️',name:'240 mm AIO Cooler',spec:'Suyuqlik bilan sovutish · namuna',detail:'Radiator o‘lchami va korpusdagi o‘rnatish joylari, socket mosligi hamda ishlab chiqaruvchi ko‘rsatmalari tekshiriladi.'},
+{cat:'CASE',icon:'🖥️',name:'Mid Tower Case',spec:'ATX / mATX qo‘llovi modelga bog‘liq',detail:'Korpus tanlashda ona plata form-faktori, GPU uzunligi, CPU sovutgich balandligi va radiator joyi tekshiriladi.'},
+{cat:'CASE',icon:'🖥️',name:'Mini Tower Case',spec:'Ixcham korpus · namuna',detail:'Kichik korpuslarda videokarta uzunligi, sovutgich balandligi, quvvat bloki turi va havo oqimi muhim.'},
+{cat:'MONITOR',icon:'🖥️',name:'Full HD Monitor',spec:'1920 × 1080 · namuna',detail:'Monitor tanlashda ekran o‘lchami, yangilanish tezligi, panel turi va kompyuterning grafik imkoniyatlarini hisobga oling.'},
+{cat:'MONITOR',icon:'🖥️',name:'QHD Monitor',spec:'2560 × 1440 · namuna',detail:'QHD monitor ko‘proq piksel ko‘rsatadi. O‘yin va grafik ishlarida videokarta quvvati ham muhim.'}
+];let activeCat='all';
+function show(id,btn){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='catalog')renderCatalog()}
+function partHTML(p){return `<div class="rowitem"><div class="part"><div class="particon">${p.icon}</div><div><b>${p.name}</b><small>${p.spec}</small></div></div><span class="tag">${p.cat}</span></div>`}
+document.getElementById('popular').innerHTML=parts.slice(0,4).map(p=>`<div class="card clickable" role="button" tabindex="0" onclick="openPart(${parts.indexOf(p)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPart(${parts.indexOf(p)})}"><div class="part"><div class="particon">${p.icon}</div><div><b>${p.name}</b><p>${p.spec}</p></div></div><span class="tag">${p.cat}</span><p class="muted">Batafsil ko‘rish →</p></div>`).join('');
+function renderCatalog(){let q=(document.getElementById('catalogSearch')?.value||'').toLowerCase().trim();const aliases={'protsessor':'cpu processor','videokarta':'gpu graphics card','tezkor xotira':'ram memory оперативная память','ona plata':'motherboard motherboard','quvvat bloki':'psu power supply','sovutgich':'cooler fan','korpus':'case корпус','monitor':'monitor ekran display','ssd':'ssd storage disk','qattiq disk':'hdd hard disk'};let terms=(aliases[q]||q).split(/\\s+/).filter(Boolean);let filtered=parts.filter(p=>(activeCat==='all'||p.cat===activeCat)&&terms.every(t=>(p.name+' '+p.spec+' '+p.detail+' '+p.cat+' '+(aliases[p.cat]||'')).toLowerCase().includes(t)));document.getElementById('catalogCount').textContent=filtered.length+' ta natija';document.getElementById('catalogList').innerHTML=filtered.map((p,i)=>`<div class="card"><div class="part clickable" role="button" tabindex="0" onclick="openPart(${parts.indexOf(p)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPart(${parts.indexOf(p)})}"><div class="particon">${p.icon}</div><div><b>${p.name}</b><p>${p.spec}</p></div></div><p class="muted">${p.detail}</p><button class="detailbtn" onclick="openPart(${parts.indexOf(p)})">Batafsil ma’lumot →</button> <button class="savebtn" onclick="toggleSave(${parts.indexOf(p)})">☆ Saqlash</button></div>`).join('')||'<p class="muted">Mos qurilma topilmadi.</p>';renderSaved()}
+
+function getSaved(){try{return JSON.parse(localStorage.getItem('engineerAI_saved')||'[]')}catch(e){return []}}
+function toggleSave(i){let saved=getSaved();if(saved.includes(i)){saved=saved.filter(x=>x!==i)}else{saved.push(i)}localStorage.setItem('engineerAI_saved',JSON.stringify(saved));renderCatalog()}
+function renderSaved(){let el=document.getElementById('savedList');if(!el)return;let saved=getSaved().filter(i=>Number.isInteger(i)&&parts[i]);el.innerHTML=saved.length?saved.map(i=>{let p=parts[i];return `<div class="rowitem"><div><b>${p.icon} ${p.name}</b><small>${p.spec}</small></div><button class="savebtn" onclick="toggleSave(${i})">O‘chirish</button></div>`}).join(''):'<p class="muted">Hozircha saqlangan qurilma yo‘q.</p>'}
+function openPart(i){let p=parts[i];document.getElementById('modalTitle').textContent=p.name;document.getElementById('modalBody').innerHTML=`<div class="particon">${p.icon}</div><p><b>Turi:</b> ${p.cat}</p><p><b>Asosiy xususiyat:</b> ${p.spec}</p><p>${p.detail}</p><div class="result">Eslatma: aniq moslik va ishlash ko‘rsatkichlari uchun ishlab chiqaruvchining rasmiy spetsifikatsiyasini tekshiring. Bir xil nomdagi mahsulotlarning versiyalari farq qilishi mumkin.</div><button class="primary" style="margin-top:12px" onclick="askAboutPart(${i})">Bu qurilma haqida AI'dan so‘rash</button></div>`;document.getElementById('partModal').classList.add('open')}
+function askAboutPart(i){const p=parts[i];closePart();show('assistant');document.getElementById('question').value=p.name+' haqida batafsil tushuntir. Afzalliklari, cheklovlari va qaysi qurilmalar bilan mosligini ayt.';ask()}
+function closePart(){document.getElementById('partModal').classList.remove('open')}
+document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('sel',x===b));renderCatalog()});
+function searchParts(){let q=document.getElementById('globalSearch').value;show('catalog');document.getElementById('catalogSearch').value=q;renderCatalog()}
+function saveChat(){try{localStorage.setItem('engineerAI_chat',document.getElementById('chat').innerHTML)}catch(e){}}
+function loadChat(){try{let h=localStorage.getItem('engineerAI_chat');if(h)document.getElementById('chat').innerHTML=h}catch(e){}}
+function clearChat(){document.getElementById('chat').innerHTML='<div class="bubble">Suhbat tozalandi. Salom! Men Engineer AI yordamchisiman. 😊</div>';localStorage.removeItem('engineerAI_chat');lastAIAnswer=''}
+let lastAIAnswer='';
+let pcAdvisorStep=0;
+let pcAdvisorBudget='';
+let pcAdvisorPurpose='';
+
+
+function isGreeting(q){return /^(salom|assalomu alaykum|assalom|hello|hi|привет|здравствуйте)[!. ]*$/i.test(q.trim())}
+function answer(q){
+ const s=q.toLowerCase().trim();
+ if(/^(salom|assalomu alaykum|assalom|hello|hi|привет|здравствуйте)[!. ]*$/.test(s))
+  return 'Salom! 👋 Kayfiyatingiz yaxshimi? Men Engineer AI yordamchisiman. Texnika haqida ham, oddiy suhbat haqida ham yozishingiz mumkin.';
+ if(/qalaysan|qalesan|ishlar qalay|ahvoling qalay|how are you|как дела/.test(s))
+  return 'Rahmat, hammasi yaxshi! 😊 Sizda ishlar qalay? Bugun nimalarni o‘rganamiz?';
+ if(/rahmat|thanks|спасибо/.test(s))
+  return 'Arzimaydi! 😊 Yordam bera olganimdan xursandman. Yana nimani muhokama qilamiz?';
+ if(/isming nima|kimsan|who are you|как тебя зовут/.test(s))
+  return 'Men Engineer AI — kompyuter texnikasi va muhandislik bo‘yicha yordamchiman. Savollarga sodda tilda javob beraman, tushunchalarni misollar bilan izohlayman.';
+ if(/nima qila olasan|nimalarni bilasan|yordam bera olasan|what can you do/.test(s))
+  return 'Men texnik atamalarni tushuntira olaman, qurilmalarni taqqoslashga yordam beraman, kompyuter qismlari mosligini tekshirish uchun kerakli ma’lumotlarni aytaman, o‘qish va dasturlash mavzularini ham muhokama qilaman. Oddiy savol yoki fikringizni ham yozavering.';
+ if(/xayr|ko‘rishguncha|ko'rishguncha|bye|пока/.test(s))
+  return 'Xayr! 👋 Yana suhbatlashishni istasangiz, Engineer AI shu yerda.';
+ if(/zerik|hazil|joke|шутк/.test(s))
+  return 'Bir texnik hazil: kompyuter nega sovuq qotmaydi? Chunki uning Windows oynalari bor! 😄';
+ if(/cpu|protsessor|processor/.test(s))
+  return 'CPU — kompyuterning markaziy protsessori. U dastur buyruqlarini bajaradi va hisob-kitoblarni amalga oshiradi. Muhim ko‘rsatkichlari: yadro soni, oqimlar, chastota, kesh va arxitektura. Masalan, protsessorni tanlashda faqat GHz ga qarash yetarli emas.';
+ if(/gpu|videokarta|graphics/.test(s))
+  return 'GPU — grafik protsessor. U tasvirlarni qayta ishlash, 3D grafika, video montaj va parallel hisoblash vazifalarida ishlatiladi. Videokarta tanlashda model, VRAM, quvvat talabi, korpusdagi joy va ulagichlarni tekshirish kerak.';
+ if(/ram|tezkor xotira/.test(s))
+  return 'RAM — kompyuter ishlayotgan paytda dastur va ma’lumotlarni vaqtincha saqlaydigan tezkor xotira. Kompyuter o‘chirilganda undagi ma’lumot yo‘qoladi. Sig‘im, DDR avlodi, tezlik va ona plata bilan mosligi muhim.';
+ if(/ssd|hdd|disk|xotira/.test(s))
+  return 'SSD va HDD — ma’lumotlarni uzoq muddat saqlash qurilmalari. SSD odatda tezroq; HDD ko‘pincha katta sig‘imni arzonroq taklif qiladi. SSD tanlashda SATA yoki NVMe interfeysini tekshiring.';
+ if(/ona plata|motherboard|материн/.test(s))
+  return 'Ona plata kompyuter qismlarini o‘zaro bog‘laydi. Protsessor socketi, chipset, RAM turi, kengaytirish slotlari va BIOS qo‘llovi muhim.';
+ if(/psu|quvvat bloki|power supply/.test(s))
+  return 'PSU — quvvat bloki. U elektr energiyasini kompyuter qismlariga kerakli kuchlanishlarda yetkazadi. Tanlashda sifatli model, yetarli quvvat zaxirasi va kerakli ulagichlarni tekshirish lozim.';
+ if(/motherboard.*cpu|cpu.*motherboard|socket nima|socket/.test(s))
+  return 'Socket — ona platadagi protsessor o‘rnatiladigan maxsus joy. Protsessor va ona plata socketi mos bo‘lishi shart. Masalan, LGA1700 protsessorini AM5 socketli plataga o‘rnatib bo‘lmaydi.';
+ if(/bios nima|bios/.test(s))
+  return 'BIOS yoki UEFI — kompyuter yoqilganda qurilmalarni tekshiradigan va operatsion tizimni ishga tushirishga yordam beradigan dasturiy muhit. Ayrim yangi protsessorlar uchun ona plata BIOS yangilanishini talab qilishi mumkin.';
+ if(/cache|kesh/.test(s))
+  return 'Kesh — protsessor ichida yoki unga yaqin joylashgan juda tezkor xotira. U tez-tez kerak bo‘ladigan ma’lumotlarni saqlab, CPU kutish vaqtini kamaytirishga yordam beradi.';
+ if(/core|yadro|thread|oqim/.test(s))
+  return 'Yadro protsessor ichidagi hisoblash qismi. Oqim esa bajariladigan ishlar ketma-ketligini anglatadi. Ko‘proq yadro va oqim ko‘p vazifali ishlarni tezlashtirishi mumkin, lekin natija dastur va arxitekturaga ham bog‘liq.';
+ if(/temperatura|harorat|qizib/.test(s))
+  return 'Kompyuter harorati yuklama, sovutish tizimi, xona harorati va korpus havo aylanishiga bog‘liq. Haroratni tekshirishda CPU va GPU uchun ishlab chiqaruvchi ko‘rsatgan chegaralarni asos qilib oling.';
+ if(/kompyuter yig|kompyuter tuz|pc build/.test(s))
+  return 'Kompyuter yig‘ishni rejalashtirsak, avval undan nima uchun foydalanishingizni aniqlaymiz: o‘qish, ofis, dasturlash, dizayn yoki o‘yin. Keyin budjet, protsessor, ona plata, RAM, videokarta, SSD va quvvat blokini bir-biriga mos tanlaymiz. Siz kompyuterni qaysi maqsadda ishlatmoqchisiz?';
+ if(/dasturlash|programming|kod yoz/.test(s))
+  return 'Dasturlashni o‘rganishda kichik loyihalardan boshlash foydali. Masalan, C++ da kalkulyator, massiv bilan ishlash yoki oddiy menyu dasturi. Qaysi til yoki mavzu ustida ishlayapsiz?';
+ if(/o‘qish|oqish|dars|maktab|universitet/.test(s))
+  return 'O‘qish bo‘yicha ham yordam beraman: mavzuni sodda tushuntirish, misol yechish yoki reja tuzishimiz mumkin. Qaysi fan yoki mavzu haqida gaplashamiz?';
+ if(/ha|yo‘q|yoq|mayli|bo‘ldi|boldi/.test(s))
+  return 'Tushundim 😊 Davom etamiz. Nima haqida gaplashishni xohlaysiz? Savolingizni oddiy jumla bilan yozishingiz mumkin.';
+
+ if(/windows|виндовс|operatsion tizim|операционн/.test(s))
+  return 'Windows — Microsoft ishlab chiqqan operatsion tizim. U kompyuter qurilmalarini boshqaradi va dasturlarni ishga tushiradi. Windows sekin ishlasa, avval Task Manager orqali yuklamani, bo‘sh disk joyini va ishga tushadigan dasturlarni tekshirish mumkin. Muhim fayllarni o‘chirishdan oldin zaxira nusxa oling.';
+ if(/internet ishlama|wi.?fi|wifi|wi-fi|internet yo‘q|internet yoq|сеть не работает/.test(s))
+  return 'Internet ishlamasa, avval Wi-Fi yoqilganini va routerda quvvat borligini tekshiring. Keyin boshqa qurilmada internet bor-yo‘qligini sinang. Faqat bitta qurilmada muammo bo‘lsa, Wi-Fi tarmog‘iga qayta ulanish yoki qurilmani qayta ishga tushirish yordam berishi mumkin. Parolni hech kimga yubormang.';
+ if(/kompyuter sekin|пк тормозит|slow computer|sekin ishl/.test(s))
+  return 'Kompyuter sekin ishlashiga RAM yetishmasligi, disk to‘lishi, fon dasturlari, qizish yoki eski HDD sabab bo‘lishi mumkin. Task Manager’da CPU, Memory va Disk yuklamasini ko‘ring. Noma’lum fayllarni o‘chirmang; avval muammo qaysi paytda yuz berishini aniqlang.';
+ if(/virus|antivirus|зловред|malware/.test(s))
+  return 'Virus yoki zararli dasturdan shubhalansangiz, operatsion tizimning ishonchli himoya vositasi bilan tekshiruv o‘tkazing, dasturlarni faqat rasmiy manbalardan yuklang va muhim fayllarning zaxira nusxasini saqlang. Shubhali havola va fayllarni ochmang.';
+ if(/c\\+\\+|cpp|с\\+\\+/.test(s))
+  return 'C++ — umumiy maqsadli dasturlash tili. Dastur odatda #include <iostream>, int main() va cout/cin kabi qismlardan boshlanadi. Masalan, cout ekranga chiqaradi, cin esa foydalanuvchidan qiymat oladi. Qaysi mavzuni tushuntiray: if-else, for, while, massiv yoki funksiyalar?';
+ if(/python|пайтон/.test(s))
+  return 'Python — o‘rganishga qulay, ko‘p sohada ishlatiladigan dasturlash tili. Unda matn chiqarish uchun print(), qiymat kiritish uchun input() ishlatiladi. Masalan: print("Salom"). Qaysi mavzuni o‘rganmoqchisiz?';
+ if(/html|sayt yarat|веб.?сайт|website/.test(s))
+  return 'HTML veb-sahifaning tuzilishini belgilaydi. <h1> sarlavha, <p> matn, <img> rasm va <a> havola uchun ishlatiladi. Sahifaning ko‘rinishi CSS, harakati esa ko‘pincha JavaScript bilan yaratiladi.';
+ if(/klaviatura|keyboard|клавиатур/.test(s))
+  return 'Klaviatura kompyuterga matn va buyruqlar kiritish qurilmasi. USB yoki Bluetooth orqali ulanishi mumkin. Tugma ishlamasa, boshqa USB portni sinab ko‘ring yoki klaviatura tilini tekshiring.';
+ if(/monitor|дисплей|ekran/.test(s))
+  return 'Monitor kompyuterdagi tasvirni ko‘rsatadi. Tanlashda ekran o‘lchami, aniqlik (masalan, 1920×1080), yangilanish chastotasi (Hz), panel turi va ulanish portlarini hisobga oling.';
+ if(/temperatura|harorat|qizib/.test(s))
+  return 'Kompyuter harorati yuklama, sovutish tizimi, xona harorati va korpus havo aylanishiga bog‘liq. Haroratni tekshirishda CPU va GPU uchun ishlab chiqaruvchi ko‘rsatgan chegaralarni asos qilib oling. Qurilma juda qizisa, ventilyatsiya teshiklarini to‘sib qo‘ymang.';
+ if(/blue screen|ko‘k ekran|ko.k ekran|bsod/.test(s))
+  return 'Windows’da ko‘k ekran (BSOD) drayver, xotira, qurilma yoki tizim fayli muammosidan kelib chiqishi mumkin. Ekrandagi STOP CODE yozuvini qayd eting. Yaqinda o‘rnatilgan drayver yoki qurilma bilan bog‘liqligini tekshirish foydali.';
+ if(/backup|zaxira nusxa|резервн/.test(s))
+  return 'Zaxira nusxa — muhim fayllarning qo‘shimcha nusxasi. Uni tashqi disk yoki ishonchli bulutli saqlash xizmatida saqlash mumkin. Muhim hujjatlarni faqat bitta joyda saqlamaslik ma’qul.';
+
+ return 'Tushundim. Keling, shu haqda gaplashamiz. Biroz batafsilroq ayta olasizmi — nimani bilmoqchisiz yoki qanday fikrdasiz? Men tushunishga harakat qilaman. (Hozir demo rejimidaman; erkin va keng bilimli suhbat uchun haqiqiy AI serveri ulanishi kerak.)';
+}
+async function ask(){
+ let el=document.getElementById('question'),q=el.value.trim();if(!q)return;
+ let c=document.getElementById('chat');
+ c.innerHTML+=`<div class="bubble me">${esc(q)}</div>`;el.value='';
+ let wait=document.createElement('div');wait.className='bubble';wait.textContent='Javob tayyorlanmoqda…';c.appendChild(wait);c.scrollTop=c.scrollHeight;
+ let api=localStorage.getItem('engineerAI_apiUrl')||'';
+ // PC purchase advice: collect budget, purpose and device type, then suggest a parts list.
+ const lowerQ=q.toLowerCase();
+ const asksPcAdvice=/(qaysi|qanaqa|qanday).{0,45}(kompyuter|pc|noutbuk).{0,45}(maslahat|olay|sotib|tanla|tavsiya)|kompyuter.{0,45}(maslahat ber|tavsiya qil|olmoqchiman)|qaysi kompyuter/.test(lowerQ);
+ if(pcAdvisorStep===0 && asksPcAdvice){
+  pcAdvisorStep=1;
+  wait.textContent='Albatta, yordam beraman! 😊 Avvalo, kompyuter uchun qancha budjet ajratgansiz? Masalan: 8 million so‘m yoki 8 000 000 so‘m.';
+  lastAIAnswer=wait.textContent;saveChat();c.scrollTop=c.scrollHeight;return;
+ }
+ if(pcAdvisorStep===1){
+  const amount=lowerQ.match(/(\d[\d\s.,]*)\s*(million|mln|ming|so‘m|som|uzs)?/i);
+  if(amount){
+   pcAdvisorBudget=q;
+   pcAdvisorStep=2;
+   wait.textContent='Tushunarli, budjetingiz: '+q+'. Endi kompyuterdan nima uchun foydalanasiz: o‘qish/ofis, dasturlash, dizayn-video montaj yoki o‘yin uchunmi?';
+  }else{
+   wait.textContent='Budjetni raqam bilan yozing. Masalan: 8 million so‘m yoki 8000000.';
+  }
+  lastAIAnswer=wait.textContent;saveChat();c.scrollTop=c.scrollHeight;return;
+ }
+ if(pcAdvisorStep===2){
+  pcAdvisorPurpose=q;
+  pcAdvisorStep=3;
+  wait.textContent='Yana bir savol: sizga stol kompyuteri (sistemali blok + monitor) kerakmi yoki noutbukmi?';
+  lastAIAnswer=wait.textContent;saveChat();c.scrollTop=c.scrollHeight;return;
+ }
+ if(pcAdvisorStep===3){
+  const purpose=(pcAdvisorPurpose||'').toLowerCase();
+  const kind=lowerQ;
+  const budgetText=(pcAdvisorBudget||'').toLowerCase();
+  let amount=0;
+  const m=budgetText.match(/(\d[\d\s.,]*)/);
+  if(m){
+   amount=Number(m[1].replace(/[^\d]/g,''));
+   if(/million|mln/.test(budgetText) && amount<1000) amount*=1000000;
+   else if(/ming/.test(budgetText) && amount<100000) amount*=1000;
+  }
+  const isLaptop=/noutbuk|laptop/.test(kind);
+  const useGame=/o‘yin|oyin|gaming|игр/.test(purpose);
+  const useDesign=/dizayn|montaj|3d|grafik|video/.test(purpose);
+  const useCode=/dasturlash|program|kod/.test(purpose);
+  let recommendation='';
+  if(isLaptop){
+   if(amount<6000000) recommendation='Noutbuk: kundalik ishlar uchun Intel Core i3 yoki Ryzen 3 darajasi, 8–16 GB RAM va 256–512 GB SSD. Og‘ir o‘yin va 3D ishlar uchun bu toifa mos emas.';
+   else if(amount<10000000) recommendation='Noutbuk: Intel Core i5 yoki Ryzen 5 darajasi, 16 GB RAM va 512 GB SSD izlang. O‘yin uchun alohida NVIDIA RTX grafikasi bor modellarni tanlang, lekin GPU modeli va quvvat limitini tekshiring.';
+   else recommendation='Noutbuk: Intel Core i5/i7 yoki Ryzen 5/7, 16–32 GB RAM, 512 GB–1 TB SSD. O‘yin yoki 3D uchun alohida RTX grafikasi bo‘lgan modelni ko‘rib chiqing.';
+  }else if(amount<6000000){
+   recommendation='Stol kompyuteri (tejamkor): Ryzen 5 5600G kabi ichki grafikasi bor protsessor, A520/B550 ona plata (CPU qo‘llovini tekshiring), 16 GB DDR4 (2×8), 512 GB SSD, sifatli 450–550 W PSU va havo aylanishi yaxshi korpus. Keyinroq alohida videokarta qo‘shish mumkin.';
+  }else if(amount<10000000){
+   recommendation='Stol kompyuteri (o‘rta daraja): Ryzen 5 5600 yoki Intel Core i5-12400F, mos B550 yoki B660/B760 ona plata, 16 GB DDR4 (2×8), 1 TB SSD, RX 6600 yoki RTX 3060/4060 sinfidagi videokarta (narxiga qarab), sifatli 550–650 W PSU.';
+  }else if(amount<16000000){
+   recommendation='Stol kompyuteri (kuchli o‘rta daraja): Ryzen 5 7500F yoki Ryzen 5 7600, B650 ona plata, 32 GB DDR5, 1 TB NVMe SSD, RTX 4060/5060 yoki shu narxdagi AMD Radeon videokarta, sifatli 650–750 W PSU.';
+  }else{
+   recommendation='Stol kompyuteri (yuqori daraja): Ryzen 7 7700/7800X3D yoki shu sinfdagi Intel Core protsessor, mos B650/Z seriyali ona plata, 32 GB DDR5, 1–2 TB NVMe SSD, kuchli alohida GPU va ishlab chiqaruvchi talabiga mos sifatli PSU. Qismlarni aniq model bo‘yicha moslashtirish zarur.';
+  }
+  if(useGame) recommendation+=' O‘yin uchun budjetning muhim qismini videokartaga ajrating va monitor aniqligi/Hz ni ham hisobga oling.';
+  else if(useDesign) recommendation+=' Dizayn va montaj uchun 32 GB RAM hamda kuchli CPU/GPU foydali bo‘ladi.';
+  else if(useCode) recommendation+=' Dasturlash uchun 16 GB RAM boshlang‘ich daraja, virtual mashinalar va katta loyihalarda 32 GB qulayroq.';
+  else recommendation+=' O‘qish va ofis uchun jim ishlash, SSD va qulay monitor muhim.';
+  wait.textContent='Sizning budjetingiz: '+pcAdvisorBudget+'.\\nMaqsadingiz: '+pcAdvisorPurpose+'.\\nTuri: '+(isLaptop?'noutbuk':'stol kompyuteri')+'.\\n\\nTAVSIYA:\\n'+recommendation+'\\n\\nEslatma: bu boshlang‘ich konfiguratsiya yo‘nalishi, do‘konlarning jonli narxlari emas. Narxlar va mavjudlik o‘zgaradi; xarid oldidan aniq modellarning narxi, kafolati, CPU/ona plata BIOS mosligi, RAM turi, GPU uzunligi va PSU ulagichlarini tekshiring. Qaysi shahar yoki bozordan olmoqchisiz?';
+  pcAdvisorStep=0;pcAdvisorBudget='';pcAdvisorPurpose='';
+  lastAIAnswer=wait.textContent;saveChat();c.scrollTop=c.scrollHeight;return;
+ }
+ if(api){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+  try{
+   let lang=document.getElementById('language')?.value||'uz';
+   let r=await fetch(api.replace(/\/+$/,'')+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,language:lang}),signal:controller.signal});
+   let d=await r.json();if(!r.ok)throw new Error(d.detail||('HTTP '+r.status));
+   wait.textContent=d.answer||'Server bo‘sh javob qaytardi.';
+  }catch(e){
+   const reason=e.name==='AbortError'?'Server javobi 25 soniyada kelmadi.':String(e.message||e);
+   if(/429|quota|insufficient_quota|rate.?limit/i.test(reason)){
+    wait.textContent=answer(q)+'\n\n⚠️ Hozircha demo javob. OpenAI API hisobida limit yoki kredit muammosi bor (HTTP 429). Server va sayt ishlayapti; API hisobidagi limit hal bo‘lmaguncha haqiqiy AI javobi kelmaydi.';
+   }else{
+    wait.textContent=answer(q)+'\n\nℹ️ Demo javob. Server xabari: '+reason;
+   }
+  }finally{clearTimeout(timer)}
+ }else{await new Promise(r=>setTimeout(r,180));wait.textContent=answer(q)+' (Demo rejimida.)';}
+ lastAIAnswer=wait.textContent;saveChat();c.scrollTop=c.scrollHeight;
+}
+function quick(q){document.getElementById('question').value=q;ask()}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveApiUrl(){
+ const v=document.getElementById('apiUrl').value.trim(),status=document.getElementById('apiStatus');
+ if(!v){status.textContent='Server manzilini kiriting.';return}
+ try{const u=new URL(v);if(!['http:','https:'].includes(u.protocol))throw new Error('protocol');localStorage.setItem('engineerAI_apiUrl',u.origin+u.pathname.replace(/\/+$/,''));status.textContent='Server manzili saqlandi. Ulanishni tekshirish tugmasini bosing.'}
+ catch(e){status.textContent='Manzil noto‘g‘ri. https:// bilan boshlanadigan to‘liq URL kiriting.'}
+}
+async function testApiUrl(){
+ const status=document.getElementById('apiStatus');
+ let api=document.getElementById('apiUrl').value.trim();
+ if(!api){status.textContent='Avval server URL manzilini kiriting.';return}
+ try{
+  const u=new URL(api);if(!['http:','https:'].includes(u.protocol))throw new Error('URL noto‘g‘ri');
+  status.textContent='Server tekshirilmoqda…';
+  const r=await fetch(u.origin+u.pathname.replace(/\/+$/,'')+'/api/health',{method:'GET'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const d=await r.json();
+  if(d.status==='ok'){status.textContent='✓ Server ishlayapti. AI sozlamasi: '+(d.ai_configured?'kalit sozlangan':'kalit hali sozlanmagan')+'.'}
+  else{status.textContent='Server javob berdi, lekin kutilgan Engineer AI API belgisi topilmadi.'}
+ }catch(e){status.textContent='Ulanish tekshiruvi muvaffaqiyatsiz: '+String(e.message||e)+'. Server ishlayotganini va CORS sozlamalarini tekshiring.'}
+}
+function clearApiUrl(){localStorage.removeItem('engineerAI_apiUrl');document.getElementById('apiUrl').value='';document.getElementById('apiStatus').textContent='Server manzili o‘chirildi. Demo rejimi ishlaydi.'}
+function buildData(){
+ const ids=['buildPurpose','buildBudget','buildCpu','buildGpu','buildRam','buildStorage','buildBoard','buildPsu','buildNotes'];
+ const labels=['Maqsad','Budjet','Protsessor','Videokarta','RAM','Saqlash qurilmasi','Ona plata','Quvvat bloki','Izoh'];
+ return ids.map((id,i)=>labels[i]+': '+(document.getElementById(id)?.value.trim()||'Ko‘rsatilmagan')).join('\n');
+}
+function reviewBuild(){
+ const get=id=>(document.getElementById(id)?.value||'').trim();
+ const purpose=get('buildPurpose'),budget=get('buildBudget'),cpu=get('buildCpu'),gpu=get('buildGpu'),ram=get('buildRam'),storage=get('buildStorage'),board=get('buildBoard'),psu=get('buildPsu');
+ const notes=[];
+ const filled=[cpu,gpu,ram,storage,board,psu].filter(Boolean).length;
+ if(!budget)notes.push('Budjetni kiriting — budjetsiz narxga mos reja tuzish qiyin.');
+ else if(!/^[0-9., ]+$/.test(budget))notes.push('Budjetni faqat raqam bilan kiriting.');
+ if(!cpu)notes.push('Protsessor modelini aniqlang.');
+ if(!board)notes.push('Ona plata modelini va protsessor socketini tekshiring.');
+ if(!ram)notes.push('RAM hajmi va DDR avlodini kiriting.');
+ if(!storage)notes.push('SSD/HDD turi va sig‘imini belgilang.');
+ if(!psu)notes.push('Quvvat bloki modelini kiriting; quvvati va ulagichlari GPU/CPU talabiga mos bo‘lsin.');
+ if(!gpu && /o‘yin|dizayn|video/i.test(purpose))notes.push('Bu vazifa uchun alohida GPU kerak yoki kerak emasligini dasturlar talabiga qarab aniqlang.');
+ if(gpu && !psu)notes.push('Videokarta tanlangan — PSU quvvati va PCIe quvvat ulagichlarini albatta tekshiring.');
+ if(ram && /ddr4/i.test(ram) && /ddr5/i.test(ram))notes.push('RAM avlodi yozuvida qarama-qarshilik bor; bitta aniq turini tanlang.');
+ if(!notes.length)notes.push('Asosiy maydonlar to‘ldirilgan. Endi aniq model bo‘yicha socket, BIOS, RAM turi, korpus o‘lchami, sovutish va PSU ulagichlarini ishlab chiqaruvchi hujjatlaridan tekshiring.');
+ const score=Math.round(filled/6*100);
+ document.getElementById('buildReview').innerHTML='<b>To‘ldirilgan qismlar: '+filled+'/6 ('+score+'%)</b><ul>'+notes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><small>Bu dastlabki nazorat ro‘yxati; avtomatik moslik yoki xavfsizlik kafolati emas.</small>';
+}
+function saveBuild(){
+ const ids=['buildPurpose','buildBudget','buildCpu','buildGpu','buildRam','buildStorage','buildBoard','buildPsu','buildNotes'];
+ const data={};ids.forEach(id=>data[id]=document.getElementById(id)?.value||'');
+ localStorage.setItem('engineerAI_build_v12',JSON.stringify(data));
+ document.getElementById('buildResult').textContent='Reja telefoningiz brauzerida saqlandi. Istalgan payt qayta ochishingiz mumkin.';
+}
+function exportBuild(){
+ const data='ENGINEER AI — KOMPYUTER REJASI\n\n'+buildData()+'\n\nEslatma: xarid qilishdan oldin barcha qismlarning aniq modelini va o‘zaro mosligini tekshiring.';
+ const blob=new Blob([data],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='engineer-ai-kompyuter-rejasi.txt';a.click();URL.revokeObjectURL(url);
+}
+function clearBuild(){
+ ['buildPurpose','buildBudget','buildCpu','buildGpu','buildRam','buildStorage','buildBoard','buildPsu','buildNotes'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.value=i===0?'O‘qish va kundalik foydalanish':''});
+ localStorage.removeItem('engineerAI_build');localStorage.removeItem('engineerAI_build_v12');document.getElementById('buildReview').textContent='Hali tekshiruv o‘tkazilmagan.';document.getElementById('buildResult').textContent='Reja tozalandi.';
+}
+function loadBuild(){
+ const ids=['buildPurpose','buildBudget','buildCpu','buildGpu','buildRam','buildStorage','buildBoard','buildPsu','buildNotes'];
+ try{
+  const data=JSON.parse(localStorage.getItem('engineerAI_build_v12')||'null');
+  if(data){ids.forEach(id=>{const el=document.getElementById(id);if(el&&typeof data[id]==='string')el.value=data[id]});document.getElementById('buildResult').textContent='Oldingi rejangiz tiklandi.';return}
+ }catch(e){}
+ const saved=localStorage.getItem('engineerAI_build');if(!saved)return;
+ const lines=saved.split('\n');
+ ids.forEach((id,i)=>{const el=document.getElementById(id);if(el&&lines[i])el.value=lines[i].slice(lines[i].indexOf(': ')+2)});
+ document.getElementById('buildResult').textContent='Oldingi rejangiz tiklandi. Saqlash orqali yangi formatga o‘tkazishingiz mumkin.';
+}
+function quizAnswer(choice){let el=document.getElementById('quizResult');if(!el)return;if(choice==='b'){el.innerHTML='<b style="color:var(--green)">To‘g‘ri! RAM vaqtinchalik xotira.</b>'}else{el.textContent='Yana urinib ko‘ring. SSD va HDD ma’lumotni elektr o‘chganida ham saqlaydi.'}}
+function compare(){
+ const a=document.getElementById('cpu1').value,b=document.getElementById('cpu2').value;
+ const specs={
+ 'Intel Core i5-12400':'6 yadro / 12 oqim · LGA1700 · UHD 730 integratsiyalashgan grafika',
+ 'AMD Ryzen 5 5600':'6 yadro / 12 oqim · AM4 · integratsiyalashgan grafika yo‘q',
+ 'Intel Core i7-12700K':'12 yadro / 20 oqim · LGA1700 · UHD 770 integratsiyalashgan grafika',
+ 'AMD Ryzen 7 5700X':'8 yadro / 16 oqim · AM4 · integratsiyalashgan grafika yo‘q'
+ };
+ const same=a===b;
+ document.getElementById('compareResult').innerHTML=`<div class="result"><b>${a}</b><p>${specs[a]}</p><hr><b>${b}</b><p>${specs[b]}</p><p>${same?'Bir xil model tanlangan. Ikki xil modelni tanlang.':'Taqqoslashda yadro/oqim sonidan tashqari arxitektura, sovutish, quvvat limiti va ishlatiladigan dastur ham muhim.'}</p><small>Bu qisqa texnik taqqoslash, mustaqil benchmark emas. Xarid oldidan ishlab chiqaruvchi spetsifikatsiyasini tekshiring.</small></div>`;
+}
+function checkCompat(){
+ const cpu=document.getElementById('processor').value;
+ const socket=document.getElementById('socket').value;
+ const boardRam=document.getElementById('boardRam').value;
+ const chosenRam=document.getElementById('chosenRam').value;
+ const gpu=document.getElementById('gpuChoice').value;
+ const psu=Number(document.getElementById('psuChoice').value);
+ const caseClearance=Number(document.getElementById('caseClearance').value);
+ const gpuLength=Number(document.getElementById('gpuLength').value);
+ const socketOK=cpu===socket,ramOK=boardRam===chosenRam;
+ const issues=[];
+ let warnings=0;
+ if(!socketOK){issues.push('❌ Protsessor soketi va ona plata soketi mos emas.');warnings++}
+ if(!ramOK){issues.push('❌ RAM avlodi ona plata qo‘llaydigan turga mos emas.');warnings++}
+ if(gpu!=='none'){
+  const minPsu={4060:550,4070:650,'7800xt':700}[gpu];
+  if(psu<minPsu){issues.push('⚠️ Tanlangan PSU quvvati ushbu GPU sinfi uchun taxminiy tavsiyadan past. Aniq GPU ishlab chiqaruvchisi talabini tekshiring.');warnings++}
+  if(gpuLength===0){issues.push('⚠️ GPU tanlangan, lekin uning uzunligi belgilanmagan.');warnings++}
+  else if(gpuLength>caseClearance){issues.push('❌ Videokarta uzunligi korpusdagi mavjud joydan katta.');warnings++}
+  else{issues.push('✓ Kiritilgan GPU uzunligi korpus joyiga sig‘adi.')}
+ }else if(gpuLength!==0){issues.push('ℹ️ GPU uzunligi kiritilgan, lekin videokarta tanlanmagan.')}
+ if(socketOK&&ramOK&&warnings===0)issues.unshift('✓ Socket va RAM avlodi mos; kiritilgan GPU/PSU/korpus o‘lchamlari ham dastlabki tekshiruvdan o‘tdi.');
+ issues.push('BIOS versiyasi, CPU support ro‘yxati, RAM QVL/tezligi, PSU sifati va ulagichlari, sovutgich hamda korpusning boshqa o‘lchamlari alohida tekshirilishi kerak.');
+ const status=warnings===0?'Dastlabki tekshiruvdan o‘tdi':'Tekshirish yoki tuzatish kerak';
+ const ok=warnings===0;
+ document.getElementById('compatResult').innerHTML=`<div class="result"><b>${ok?'✓':'⚠'} ${status}</b><ul>${issues.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><small>GPU uchun PSU qiymatlari taxminiy o‘quv mezonlari. Bu vosita ishlab chiqaruvchi spetsifikatsiyasi o‘rnini bosmaydi va to‘liq moslikni kafolatlamaydi.</small></div>`;
+}
+const translations={uz:{welcome:'Muhandislik bilimlari endi yanada yaqinroq.',sub:'Kompyuter qurilmalarini o‘rganing, texnik xususiyatlarini taqqoslang va aqlli yordam oling.',tools:'Aqlli vositalar'},ru:{welcome:'Инженерные знания стали ещё доступнее.',sub:'Изучайте компоненты компьютера, сравнивайте характеристики и получайте умную помощь.',tools:'Умные инструменты'},en:{welcome:'Engineering knowledge, closer than ever.',sub:'Explore computer hardware, compare specifications and get intelligent assistance.',tools:'Smart tools'}};document.getElementById('language').onchange=e=>{let t=translations[e.target.value];document.getElementById('welcome').textContent=t.welcome;document.getElementById('subwelcome').textContent=t.sub;document.getElementById('toolsTitle').textContent=t.tools};document.getElementById('question').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ask()}});renderCatalog();loadChat();document.getElementById('apiUrl').value=localStorage.getItem('engineerAI_apiUrl')||'';loadBuild();
+document.getElementById('partModal').addEventListener('click',e=>{if(e.target.id==='partModal')closePart()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closePart()});
+</script></body></html>
